@@ -1,13 +1,128 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:sec="http://www.w3.org/1999/xhtml">
-    <head>
-        <meta charset="UTF-8">
-        <title>Acceso a la aplicación</title>
-    </head>
-    <body>
-        <h1 th:inline="text">Hola administrador <span th:remove="tag" sec:authentication="name">thymeleaf</span>!!</h1>
-        <form th:action="@{/logout}" method="post">
-            <input type="submit" value="Cerrar sesión" />
-        </form>
-    </body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #ffc107;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-logout {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .actions button {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <h1>
+        Hola administrador
+        <span th:remove="tag" sec:authentication="name">usuario</span> 👋
+    </h1>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="btn-logout" type="submit">Cerrar sesión</button>
+    </form>
+</div>
+
+<h2>Gestión de usuarios</h2>
+
+<button class="btn-add" onclick="location.href='/usuarios/nuevo'">
+    + Nuevo Usuario
+</button>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Iteración de usuarios -->
+    <tr th:each="user : ${usuarios}">
+        <td th:text="${user.id}">1</td>
+        <td th:text="${user.username}">admin</td>
+        <td th:text="${user.email}">admin@email.com</td>
+        <td th:text="${user.role}">ADMIN</td>
+        <td class="actions">
+            <button class="btn-edit"
+                    th:onclick="'location.href=\'/usuarios/editar/' + ${user.id} + '\''">
+                Editar
+            </button>
+
+            <form th:action="@{'/usuarios/eliminar/' + ${user.id}}"
+                  method="post"
+                  style="display:inline;">
+                <button class="btn-delete" type="submit"
+                        onclick="return confirm('¿Seguro que quieres eliminar este usuario?')">
+                    Eliminar
+                </button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
 </html>
